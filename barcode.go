@@ -11,9 +11,13 @@ import (
 type QRLevel byte
 
 const (
+	// QRL selects low QR error correction.
 	QRL QRLevel = '0' + iota
+	// QRM selects medium QR error correction.
 	QRM
+	// QRQ selects quartile QR error correction.
 	QRQ
+	// QRH selects high QR error correction.
 	QRH
 )
 
@@ -180,11 +184,17 @@ func (r *Receipt) QR(data string, opts ...QROption) *Receipt {
 type Symbology byte
 
 const (
-	UPCA    Symbology = 65
-	EAN13   Symbology = 67
-	EAN8    Symbology = 68
-	CODE39  Symbology = 69
-	ITF     Symbology = 70
+	// UPCA prints a UPC-A retail barcode.
+	UPCA Symbology = 65
+	// EAN13 prints a 13-digit EAN barcode.
+	EAN13 Symbology = 67
+	// EAN8 prints the compact eight-digit EAN barcode.
+	EAN8 Symbology = 68
+	// CODE39 prints an alphanumeric Code 39 barcode.
+	CODE39 Symbology = 69
+	// ITF prints numeric pairs using Interleaved 2 of 5.
+	ITF Symbology = 70
+	// CODE128 prints Code 128, starting in subset B unless a subset is specified.
 	CODE128 Symbology = 73
 )
 
@@ -192,9 +202,13 @@ const (
 type HRI byte
 
 const (
+	// HRINone suppresses the barcode caption.
 	HRINone HRI = iota
+	// HRIAbove prints the caption above the bars.
 	HRIAbove
+	// HRIBelow prints the caption below the bars.
 	HRIBelow
+	// HRIBoth prints the caption above and below the bars.
 	HRIBoth
 )
 

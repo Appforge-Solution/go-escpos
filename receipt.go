@@ -162,8 +162,11 @@ func (r *Receipt) Line(s string) *Receipt {
 type Alignment uint8
 
 const (
+	// AlignLeft aligns content to the left margin.
 	AlignLeft Alignment = iota
+	// AlignCenter centers content within the available width.
 	AlignCenter
+	// AlignRight aligns content to the right margin.
 	AlignRight
 )
 
@@ -227,7 +230,9 @@ func (r *Receipt) Size(w, h int) *Receipt {
 type Font uint8
 
 const (
+	// FontA selects the printer's standard fixed-width font.
 	FontA Font = iota
+	// FontB selects the printer's narrower fixed-width font.
 	FontB
 )
 

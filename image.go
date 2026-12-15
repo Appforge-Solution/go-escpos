@@ -16,7 +16,9 @@ import (
 type ImageMode uint8
 
 const (
+	// ImageModeGSv0 sends raster rows with the GS v 0 command.
 	ImageModeGSv0 ImageMode = iota
+	// ImageModeESCStar sends 24-dot bands with the ESC * command.
 	ImageModeESCStar
 )
 
@@ -24,8 +26,11 @@ const (
 type Dither uint8
 
 const (
+	// DitherFloydSteinberg distributes quantization error using Floyd–Steinberg weights.
 	DitherFloydSteinberg Dither = iota
+	// DitherAtkinson uses Atkinson error diffusion.
 	DitherAtkinson
+	// DitherThreshold compares each pixel to the threshold without error diffusion.
 	DitherThreshold
 )
 

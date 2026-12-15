@@ -12,8 +12,11 @@ import (
 type Fallback uint8
 
 const (
+	// FallbackTransliterate tries a printable substitute and falls back to a question mark.
 	FallbackTransliterate Fallback = iota
+	// FallbackReplace prints a question mark for each unsupported character.
 	FallbackReplace
+	// FallbackError stops the receipt with [ErrUnmappable] on an unsupported character.
 	FallbackError
 )
 

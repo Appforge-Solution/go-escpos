@@ -14,17 +14,23 @@ type CodepageMap map[Codepage]byte
 type QRMode uint8
 
 const (
-	QREpsonGSK  QRMode = iota // GS ( k
-	QRStarESCGy               // ESC GS y
-	QRNone                    // no native QR command
+	// QREpsonGSK selects the Epson GS ( k QR commands.
+	QREpsonGSK QRMode = iota
+	// QRStarESCGy selects the Star ESC GS y QR commands.
+	QRStarESCGy
+	// QRNone disables native QR printing.
+	QRNone
 )
 
 // BuzzerMode selects a supported buzzer command.
 type BuzzerMode uint8
 
 const (
+	// BuzzerNone marks the buzzer as unsupported.
 	BuzzerNone BuzzerMode = iota
+	// BuzzerESCB selects the ESC B buzzer command.
 	BuzzerESCB
+	// BuzzerStarBEL selects the Star BEL buzzer command.
 	BuzzerStarBEL
 )
 
@@ -109,26 +115,40 @@ var (
 	ProfileEpsonTMT88Legacy = legacyT88()
 	// ProfileEpsonTM80 retains the TM-T20 geometry and table for compatibility.
 	ProfileEpsonTM80 = ProfileEpsonTMT20.clone()
+	// ProfileEpsonTM58 targets Epson TM printers configured for 58 mm paper.
 	ProfileEpsonTM58 = epson(58)
 )
 
 // Presets assume ESC/POS emulation. Sunmi explicitly selects UTF-8 by default.
 var (
+	// ProfileStarESC80 targets Star ESC/POS emulation on 80 mm paper without native QR.
 	ProfileStarESC80 = star(80)
+	// ProfileStarESC58 targets Star ESC/POS emulation on 58 mm paper without native QR.
 	ProfileStarESC58 = star(58)
 	// ProfileStar80 and ProfileStar58 also target the TSP100 ESC/POS emulator.
-	ProfileStar80     = ProfileStarESC80.clone()
-	ProfileStar58     = ProfileStarESC58.clone()
-	ProfileBixolon80  = bixolon(80)
-	ProfileBixolon58  = bixolon(58)
+	ProfileStar80 = ProfileStarESC80.clone()
+	// ProfileStar58 is a copy of [ProfileStarESC58] for the TSP100 ESC/POS emulator.
+	ProfileStar58 = ProfileStarESC58.clone()
+	// ProfileBixolon80 uses Bixolon character tables and band spacing for 80 mm paper.
+	ProfileBixolon80 = bixolon(80)
+	// ProfileBixolon58 uses Bixolon character tables and band spacing for 58 mm paper.
+	ProfileBixolon58 = bixolon(58)
+	// ProfileXprinter80 targets 80 mm Xprinter printers with 24-row raster chunks.
 	ProfileXprinter80 = profile(80, BuzzerESCB).WithRasterChunkHeight(24)
+	// ProfileXprinter58 targets 58 mm Xprinter printers with 24-row raster chunks.
 	ProfileXprinter58 = profile(58, BuzzerESCB).WithRasterChunkHeight(24)
-	ProfileRongta80   = rongta(80)
-	ProfileRongta58   = rongta(58)
-	ProfileSunmi80    = sunmi(80)
-	ProfileSunmi58    = sunmi(58)
-	ProfileGeneric80  = profile(80, BuzzerESCB).WithRasterChunkHeight(24)
-	ProfileGeneric58  = profile(58, BuzzerESCB).WithRasterChunkHeight(24)
+	// ProfileRongta80 uses Rongta character tables for 80 mm paper.
+	ProfileRongta80 = rongta(80)
+	// ProfileRongta58 uses Rongta character tables for 58 mm paper.
+	ProfileRongta58 = rongta(58)
+	// ProfileSunmi80 selects UTF-8 on 80 mm Sunmi printers.
+	ProfileSunmi80 = sunmi(80)
+	// ProfileSunmi58 selects UTF-8 on 58 mm Sunmi printers.
+	ProfileSunmi58 = sunmi(58)
+	// ProfileGeneric80 uses common ESC/POS character tables for 80 mm paper.
+	ProfileGeneric80 = profile(80, BuzzerESCB).WithRasterChunkHeight(24)
+	// ProfileGeneric58 uses common ESC/POS character tables for 58 mm paper.
+	ProfileGeneric58 = profile(58, BuzzerESCB).WithRasterChunkHeight(24)
 )
 
 func (p Profile) clone() Profile { p.CodepageMap = maps.Clone(p.CodepageMap); return p }

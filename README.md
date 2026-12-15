@@ -1,5 +1,10 @@
 # go-escpos
 
+[![CI](https://github.com/Appforge-Solution/go-escpos/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/go-escpos/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Appforge-Solution/go-escpos.svg)](https://pkg.go.dev/github.com/Appforge-Solution/go-escpos)
+[![Go 1.25+](https://img.shields.io/badge/Go-1.25%2B-00ADD8.svg)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Print a receipt in five lines with Go 1.25+ and the standard library. Inside a function returning `error`, use the printer’s address and paper width.
 
 ```go

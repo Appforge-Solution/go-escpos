@@ -5,19 +5,33 @@ type Codepage uint8
 
 // Supported single-byte pages, in deterministic tie-break order.
 const (
+	// CP852 is the DOS Latin 2 page for Central European languages.
 	CP852 Codepage = iota + 1
+	// CP858 is the DOS Latin 1 variant of CP850 with the euro sign.
 	CP858
+	// WPC1250 is the Windows Central European page.
 	WPC1250
+	// WPC1252 is the Windows Western European page.
 	WPC1252
+	// CP866 is the DOS Cyrillic page.
 	CP866
+	// WPC1251 is the Windows Cyrillic page.
 	WPC1251
+	// CP737 is the DOS Greek page.
 	CP737
+	// WPC1253 is the Windows Greek page.
 	WPC1253
+	// CP857 is the DOS Turkish page.
 	CP857
+	// WPC1254 is the Windows Turkish page.
 	WPC1254
+	// WPC1257 is the Windows Baltic page.
 	WPC1257
+	// ISO8859_2 is the ISO Latin 2 page for Central European languages.
 	ISO8859_2
+	// CP850 is the multilingual DOS Latin 1 page.
 	CP850
+	// CP437 is the original US IBM PC page.
 	CP437
 	pageLimit
 )
