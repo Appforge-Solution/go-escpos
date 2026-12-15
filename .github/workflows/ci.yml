@@ -1,0 +1,38 @@
+name: Go
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ['1.25.x', stable]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - name: Check formatting
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then
+            echo "$files"
+            exit 1
+          fi
+      - run: go vet ./...
+      - run: go test -race -count=1 -cover ./...
+      - run: go mod tidy -diff
+      - name: Require only standard library dependencies
+        run: |
+          deps="$(go list -deps -test -f '{{if not .Standard}}{{if not .Module}}{{.ImportPath}}{{else if not .Module.Main}}{{.ImportPath}}{{end}}{{end}}' ./...)"
+          if [ -n "$deps" ]; then
+            echo "$deps"
+            exit 1
+          fi

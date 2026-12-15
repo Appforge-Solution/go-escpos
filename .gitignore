@@ -1,0 +1,14 @@
+# Local test and profiling artifacts
+*.test
+*.prof
+*.out
+coverage.html
+# Editors and local configuration
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+# Local job captures
+*.escpos
+*.prn
