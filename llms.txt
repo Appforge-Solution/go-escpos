@@ -1,0 +1,21 @@
+# go-escpos
+
+> Go 1.25+ ESC/POS receipt builder and decoder using the standard library only.
+
+- [README and profiles](https://github.com/Appforge-Solution/go-escpos/blob/main/README.md)
+- [Package API](https://pkg.go.dev/github.com/Appforge-Solution/go-escpos)
+- [Agent Skill](https://github.com/Appforge-Solution/go-escpos/blob/main/skills/go-escpos/SKILL.md)
+- [Security](https://github.com/Appforge-Solution/go-escpos/blob/main/SECURITY.md)
+
+Import `github.com/Appforge-Solution/go-escpos` as `escpos`. Build with `escpos.New(nil, profile).NewReceipt()`, then check `Bytes()` and `PreviewWithProfile(raw, profile)` without hardware. For live jobs, use `New(w, profile)`, `ConnectTCP` or `OpenDevice` and check `r.Print()`, `r.PrintContext(ctx)` or `p.PrintContext(ctx, r)`. Cancellation and `WithWriteTimeout` include waiting for the queue. Writers without deadlines may finish later. Close owned devices and sockets. Reconnect after TCP errors and check delivery before retrying.
+
+- Epson 80 mm presets are `ProfileEpsonTMT20` (also `ProfileEpsonTM80`, 576 dots, 48/64 columns) and `ProfileEpsonTMT88` (512 dots, 42/56 columns). Windows slots 45–51 target TM-T20II+ and TM-T88V+. Use `ProfileEpsonTMT88.WithDOSPages()` for TM-T88IV+ and `ProfileEpsonTMT88Legacy` for II/III. Slot 18 is Hebrew CP862 on TM-T88III.
+- `ProfileRongta58` and `ProfileRongta80` use CP866 at 7 and CP1253 at 17. `ProfileXprinter58` and `ProfileXprinter80` use CP852 and CP858 for Hungarian with euros. Opt into `escpos.ProfileXprinter80.WithCodepageIndex(escpos.WPC1250, 72)` only on confirmed firmware. Bixolon SRP-S300 uses slot 47 for CP1253.
+- Star TSP100 ESC/POS emulation ignores native QR and buzzer commands. Star profiles reject `QR()` and `Beep()` with `ErrUnsupportedFeature`. Print a raster QR with `Image` or override `QRMode` on a copy only for a model with verified native support. Epson, Bixolon and Sunmi also reject `Beep()`. Check `ErrQRTooWide` and `ErrBarcodeTooWide`. For 24-dot column bands `BandFeedUnits` defaults to 43 on Star, 48 on TM-T88 and Bixolon, and 24 elsewhere.
+- Text and QR reject bidi controls. QR permits only tab, LF and CR among control characters. The complete job is checked for real-time command collisions, including `Raw`. Handle `ErrRealtimeCollision` before retrying.
+
+Use normal UTF-8 text. The encoder composes common decomposed accents, chooses hardware pages and transliterates missing glyphs by default. Romanian comma-below letters prefer available cedilla forms. UTF-8 layout counts common wide CJK characters as two cells. Select `WithFallback(escpos.FallbackError)` to reject substitutions. Treat raw commands and receipt data as sensitive.
+
+Install the skill with `npx skills add Appforge-Solution/go-escpos`.
+
+Maintained by [AppForge Solution Kft.](https://appforge.hu).
